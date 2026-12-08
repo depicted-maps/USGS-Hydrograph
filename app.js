@@ -15,7 +15,7 @@ let watermarkObserver=null;
 function addWatermark(host,svg,W,H,L,R,T,B){
   watermarkObserver?.disconnect();
   const mark=document.createElement('div');mark.className='usgs-plot-watermark';mark.setAttribute('aria-hidden','true');
-  const img=document.createElement('img');img.src='./usgs-streamgages.png';img.alt='';mark.append(img);host.prepend(mark);
+  const img=document.createElement('img');img.src='./assets/usgs-streamgages.png';img.alt='';mark.append(img);host.prepend(mark);
   const update=()=>{const r=svg.getBoundingClientRect(),h=host.getBoundingClientRect();
     const sx=r.width/W,sy=r.height/H,pw=(W-L-R)*sx,ph=(H-T-B)*sy;
     const diameter=Math.max(0,Math.min(315,ph*.90,pw*.36));
