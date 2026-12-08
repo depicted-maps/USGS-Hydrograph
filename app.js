@@ -1,10 +1,53 @@
-const base='https://api.waterdata.usgs.gov/ogcapi/v1/collections/continuous/items';
-const station=new URLSearchParams(location.search).get('station')?.replace(/^USGS-|^US/i,'');
-const $=id=>document.getElementById(id), ns='http://www.w3.org/2000/svg';
-const specs=[['00065','Gauge height','ft'],['00060','Discharge','ft³/s']];
-function el(tag,attrs={},text){const n=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(text!==undefined)n.textContent=text;return n;}
-async function fetchSeries(code){let url=new URL(base);for(const [k,v] of Object.entries({f:'json',monitoring_location_id:'USGS-'+station,parameter_code:code,datetime:'P7D',limit:'1000'}))url.searchParams.set(k,v);const groups=new Map();const seen=new Set();while(url){if(seen.has(url.href)||seen.size>=20)throw Error('Pagination incomplete');seen.add(url.href);const r=await fetch(url,{signal:AbortSignal.timeout(20000)});if(!r.ok)throw Error('USGS HTTP '+r.status);const j=await r.json();if(!Array.isArray(j.features))throw Error('Unexpected API response');for(const {properties:p} of j.features){if(!p||p.monitoring_location_id!=='USGS-'+station||String(p.parameter_code)!==code)continue;const t=Date.parse(p.time??p.datetime),v=p.value==null||String(p.value).trim()===''?NaN:Number(p.value);if(!Number.isFinite(t)||!Number.isFinite(v)||v<=-999999)continue;const key=String(p.time_series_id??'unknown');if(!groups.has(key))groups.set(key,{unit:p.unit_of_measure,points:new Map()});const g=groups.get(key);if(g.unit!==p.unit_of_measure)throw Error('Mixed units');if(g.points.has(t)&&g.points.get(t)!==v)throw Error('Conflicting observations');g.points.set(t,v);}const next=j.links?.find(x=>x.rel==='next');url=next?new URL(next.href,url):null;if(url&&url.origin!=='https://api.waterdata.usgs.gov')throw Error('Unexpected pagination origin');}return [...groups].map(([id,g])=>({id,unit:g.unit,points:[...g.points].sort((a,b)=>a[0]-b[0])}));}
-const fmt=t=>new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'}).format(t);
-function draw(host,g){host.replaceChildren();const pts=g.points;if(!pts.length){host.textContent='No valid observations in the last seven days.';return;}const [last,v]=pts.at(-1);const age=(Date.now()-last)/3600000;const info=document.createElement('p');info.textContent=`${v.toLocaleString()} ${g.unit??'(unit unspecified)'} · ${fmt(last)} · ${pts.length} observations`+(age>3?' · STALE (>3 hours)':age<0?' · Future timestamp: verify clock':'');if(age>3||age<0)info.className='warn';host.append(info);const s=el('svg',{viewBox:'0 0 650 190',role:'img','aria-label':'Seven-day observation plot'});const end=Date.now(),start=end-7*86400000;let lo=Math.min(...pts.map(p=>p[1])),hi=Math.max(...pts.map(p=>p[1]));if(lo===hi){lo-=0.5;hi+=0.5;}const x=t=>66+(t-start)/(end-start)*570,y=v=>12+(hi-v)/(hi-lo)*140;for(let i=0;i<=4;i++){let val=hi-(hi-lo)*i/4,yy=y(val);s.append(el('line',{x1:66,y1:yy,x2:636,y2:yy,stroke:'#315465'}),el('text',{x:60,y:yy+4,fill:'#b9d9e0','font-size':11,'text-anchor':'end'},val.toFixed(2)));}for(let i=0;i<=7;i+=1){let t=start+i*86400000;s.append(el('text',{x:x(t),y:174,fill:'#b9d9e0','font-size':10,'text-anchor':i===0?'start':i===7?'end':'middle'},new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',month:'short',day:'numeric'}).format(t)));}let d='',prev;for(const [t,v] of pts){if(t<start||t>end)continue;d+=`${prev===undefined||t-prev>3600000?'M':'L'}${x(t)} ${y(v)} `;prev=t;}s.append(el('path',{d,stroke:'#00fff5','stroke-width':2,fill:'none'}));if(last>=start&&last<=end)s.append(el('circle',{cx:x(last),cy:y(v),r:3,fill:'#00fff5'}));host.append(s);}
-async function refresh(){const results=await Promise.allSettled(specs.map(([code])=>fetchSeries(code)));$('plots').replaceChildren();for(let i=0;i<specs.length;i++){const section=document.createElement('section'),h=document.createElement('h2');h.textContent=specs[i][1];section.append(h);$('plots').append(section);const r=results[i];if(r.status==='rejected'){section.append(document.createTextNode(r.reason.message));continue;}if(!r.value.length){section.append(document.createTextNode('No verified observations returned.'));continue;}const host=document.createElement('div');if(r.value.length>1){const sel=document.createElement('select');sel.setAttribute('aria-label','USGS time series');const placeholder=new Option('Select a USGS time series','');sel.add(placeholder);for(const g of r.value)sel.add(new Option(`${g.id} (${g.unit??'unit unspecified'})`,g.id));section.append(sel);sel.onchange=()=>{host.replaceChildren();const g=r.value.find(g=>g.id===sel.value);if(g)draw(host,g);};}else draw(host,r.value[0]);section.append(host);}$('status').textContent=results.every(r=>r.status==='fulfilled'&&r.value.length)?'USGS responses received · '+fmt(Date.now()):'One or more series unavailable · '+fmt(Date.now());}
-if(!/^\d{8,15}$/.test(station??'')){$('status').textContent='Specify a valid USGS station in the URL: ?station=01117430&embed=1';}else{$('official').href='https://waterdata.usgs.gov/monitoring-location/USGS-'+station+'/';$('title').textContent='USGS '+station;try{const r=await fetch('stations.json');if(r.ok){const names=await r.json();if(names[station])$('title').textContent=names[station];}}catch{}await refresh();setInterval(refresh,300000);}
+# Verify USGS latest stage and discharge; Python 3, standard library only.
+import datetime as dt
+import json
+import urllib.parse
+import urllib.request
+import urllib.error
+from pathlib import Path
+
+SITES = ['01117430', '01117500', '01117800', '01118000', '01118500']
+BASE = 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/'
+
+def main():
+    now = dt.datetime.now(dt.timezone.utc)
+    report = {'checked_utc': now.isoformat(), 'results': []}
+    for site in SITES:
+        for code in ('00065', '00060'):
+            for endpoint in ('latest-continuous', 'continuous'):
+                params = dict(f='json', monitoring_location_id='USGS-'+site, parameter_code=code, limit=1000)
+                if endpoint == 'continuous': params['time'] = 'P7D'
+                url = BASE + endpoint + '/items?' + urllib.parse.urlencode(params)
+                row = dict(station=site, parameter=code, endpoint=endpoint, url=url)
+                try:
+                    req = urllib.request.Request(url, headers={'Origin':'https://depicted-maps.github.io','Accept':'application/json','User-Agent':'USGS-Hydrograph-validation/0.2'})
+                    with urllib.request.urlopen(req, timeout=30) as response:
+                        row['http_status'] = response.status
+                        row['cors'] = response.headers.get('Access-Control-Allow-Origin')
+                        data = json.load(response)
+                    features = data['features']
+                    observations = []
+                    for feature in features:
+                        p = feature['properties']
+                        if p.get('monitoring_location_id') != 'USGS-'+site or str(p.get('parameter_code')) != code: continue
+                        try:
+                            t = dt.datetime.fromisoformat((p.get('time') or p.get('datetime')).replace('Z','+00:00'))
+                            v = float(p['value'])
+                            if not __import__('math').isfinite(v) or v <= -999999: continue
+                            observations.append((t,p))
+                        except (ValueError, TypeError, AttributeError, KeyError): continue
+                    row['valid_observations_first_page'] = len(observations)
+                    row['has_next_page'] = any(x.get('rel')=='next' for x in data.get('links',[]))
+                    if observations:
+                        t,p = max(observations,key=lambda x:x[0]); row.update(latest_returned=p, age_hours=round((now-t).total_seconds()/3600,2))
+                    row['status'] = 'DATA_RETURNED' if observations else 'NO_VALID_DATA'
+                except Exception as exc:
+                    row.update(status='ERROR', error=str(exc), http_status=getattr(exc,'code',None))
+                    if isinstance(exc, urllib.error.HTTPError):
+                        row['response_body'] = exc.read().decode('utf-8', errors='replace')
+                report['results'].append(row)
+                print(site,code,endpoint,row['status'],row.get('age_hours',''),flush=True)
+    path = Path(__file__).with_name('USGS_API_Verification_'+now.strftime('%Y%m%dT%H%M%SZ')+'.json')
+    path.write_text(json.dumps(report,indent=2),encoding='utf-8'); print(path)
+
+if __name__ == '__main__': main()
