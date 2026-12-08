@@ -1,0 +1,75 @@
+{
+  "schema": "USGS_NOAA_CROSSWALK_V1",
+  "stations": {
+    "01117430": {
+      "noaa_id": "KENR1",
+      "relationship_status": "candidate only; not certified",
+      "datum_verified": false,
+      "usgs_stage_series_id": null,
+      "evidence": null,
+      "thresholds": {
+        "verified": false,
+        "values": {}
+      },
+      "forecast": {
+        "verified": false
+      }
+    },
+    "01117500": {
+      "noaa_id": "WODR1",
+      "relationship_status": "candidate only; not certified",
+      "datum_verified": false,
+      "usgs_stage_series_id": null,
+      "evidence": null,
+      "thresholds": {
+        "verified": false,
+        "values": {}
+      },
+      "forecast": {
+        "verified": false
+      }
+    },
+    "01117800": {
+      "noaa_id": "ARCR1",
+      "relationship_status": "candidate only; not certified",
+      "datum_verified": false,
+      "usgs_stage_series_id": null,
+      "evidence": null,
+      "thresholds": {
+        "verified": false,
+        "values": {}
+      },
+      "forecast": {
+        "verified": false
+      }
+    },
+    "01118000": {
+      "noaa_id": "HOPR1",
+      "relationship_status": "candidate only; not certified",
+      "datum_verified": false,
+      "usgs_stage_series_id": null,
+      "evidence": null,
+      "thresholds": {
+        "verified": false,
+        "values": {}
+      },
+      "forecast": {
+        "verified": false
+      }
+    },
+    "01118500": {
+      "noaa_id": "WSTR1",
+      "relationship_status": "candidate only; not certified",
+      "datum_verified": false,
+      "usgs_stage_series_id": null,
+      "evidence": null,
+      "thresholds": {
+        "verified": false,
+        "values": {}
+      },
+      "forecast": {
+        "verified": false
+      }
+    }
+  }
+}
