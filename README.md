@@ -1,9 +1,8 @@
-# USGS-Hydrograph — development starter 0.1
-Separate static GitHub Pages application; no changes to NOAA-Hydrograph or ArcGIS feature service. USGS OGC API v1 continuous observations, seven days, gauge height (00065) and discharge (00060), five-minute refresh, Eastern time, provisional-data notice. No forecasts or inferred flood thresholds. Three-hour stale flag and one-hour plot gap are provisional display policies, not USGS standards. Multiple time series require explicit selection. `embed=1` is accepted in URLs; the page is already compact in every mode. Station names are from the supplied inventory. Live API schema, units, rate limits, CORS and Experience Builder iframe rendering remain unverified. Do not promote to production before acceptance tests.
-
-1. On Windows run `py Verify_USGS_API.py` and review the JSON; confirms first-page results, latest endpoint, and CORS header, not full browser compatibility.
-2. Create a public empty repository `depicted-maps/USGS-Hydrograph`, upload these files to main. Enable GitHub Pages from main / (root).
-3. Test `https://depicted-maps.github.io/USGS-Hydrograph/?station=01117430&embed=1` and the four other pilot stations. Compare values, time, units, completeness and time-series identity to official USGS pages. Test no data, errors, stale data, and iframe embedding. Do not update other station URLs before approval.
-4. After validation, update only `interactivegraphurl` for pilot USGS records; preserve previous URLs for rollback. NOAA remains untouched.
-
-API reference: https://api.waterdata.usgs.gov/docs/ogcapi/
+USGS-Hydrograph v0.6 — acceptance candidate
+Independent USGS viewer for Experience Builder, using ECharts 5.6.0 (Apache 2.0). Not an official USGS or NOAA product; not for emergency decisions.
+Deployment
+Replace app.js, index.html, README.md and add station_crosswalk.json at the USGS repository root. Keep stations.json, Verify_USGS_API.py and assets/usgs-streamgages.png unchanged. Use `?station=01117430&embed=1`. Preserve v0.5 for rollback.
+Changes
+14-day USGS continuous query (`time=P14D`), paginated stage/discharge, 1/2/7/14-day and All zoom, 5-minute refresh while visible, HTTP 429 backoff (at least 5 minutes), last successful series retained on refresh failure with explicit warning, PNG export with title and watermark, circular ring at 13% opacity. CSV remains observed values. Forecasts and flood categories are disabled unless the station crosswalk contains verified evidence, datum compatibility, exact USGS stage time-series ID and approved configuration. Candidate NOAA IDs are not verified mappings. No flood thresholds have been activated. Do not enable by guessing or using nearby stations. Forecast response unit checks deliberately fail closed; live forecast schema still needs validation.
+Acceptance
+Check five pilot stations 01117430, 01117500, 01117800, 01118000, 01118500; verify 14-day history and pagination, stage/discharge units, observation timestamps, zoom, ring, PNG/CSV, refresh/outages and iframe layout. Test NOAA/USGS datum and station identity independently before enabling thresholds or forecasts. Three-hour stale warning is a provisional project policy, not an agency standard. The unchanged Python verifier tests seven days; it does not certify the 14-day release. No production certification implied. NOAA repository and feature service unchanged.
