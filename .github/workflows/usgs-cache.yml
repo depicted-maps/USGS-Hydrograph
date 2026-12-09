@@ -1,0 +1,36 @@
+name: USGS pilot observation cache
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+permissions:
+  contents: write
+concurrency:
+  group: usgs-pilot-cache
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Retrieve observations
+        id: retrieve
+        continue-on-error: true
+        env:
+          USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
+        run: python3 scripts/refresh_cache.py
+      - name: Publish cache only
+        run: |
+          if [ -d cache ]; then
+            git add -- cache/*.json
+            if ! git diff --cached --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -m 'Refresh USGS pilot observation cache'
+              git push origin HEAD:main
+            fi
+          fi
+      - name: Flag incomplete collection
+        if: steps.retrieve.outcome == 'failure'
+        run: exit 1
