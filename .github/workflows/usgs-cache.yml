@@ -1,8 +1,14 @@
 name: USGS pilot observation cache
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: Collection scope
+        type: choice
+        options: [pilot, regional]
+        default: pilot
   schedule:
-    - cron: '17,47 * * * *'
+    - cron: '7,17,27,37,47,57 * * * *'
 permissions:
   contents: write
 concurrency:
@@ -19,7 +25,8 @@ jobs:
         continue-on-error: true
         env:
           USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
-        run: python3 scripts/refresh_cache.py
+          COLLECTION_MODE: ${{ inputs.mode || vars.USGS_CACHE_MODE || 'pilot' }}
+        run: python3 scripts/refresh_cache.py --mode "$COLLECTION_MODE"
       - name: Publish cache only
         run: |
           if [ -d cache ]; then
@@ -27,7 +34,7 @@ jobs:
             if ! git diff --cached --quiet; then
               git config user.name 'github-actions[bot]'
               git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-              git commit -m 'Refresh USGS pilot observation cache'
+              git commit -m 'Refresh USGS observation cache'
               git push origin HEAD:main
             fi
           fi
