@@ -1,212 +1,1460 @@
-[
-  "01094400",
-  "01094500",
-  "01095220",
-  "01095375",
-  "01096000",
-  "01096500",
-  "01097000",
-  "01097300",
-  "01097480",
-  "01098500",
-  "01098530",
-  "01099500",
-  "01100000",
-  "01100561",
-  "01100600",
-  "01100627",
-  "01101500",
-  "01102000",
-  "011020635",
-  "01102345",
-  "01102500",
-  "01103280",
-  "01103455",
-  "01103500",
-  "01104000",
-  "01104200",
-  "01104370",
-  "01104415",
-  "01104430",
-  "01104455",
-  "01104460",
-  "01104475",
-  "01104480",
-  "01104500",
-  "01104501",
-  "01105000",
-  "01105500",
-  "01105554",
-  "01105583",
-  "01105585",
-  "01105600",
-  "01105606",
-  "01105608",
-  "01105638",
-  "01105730",
-  "01105870",
-  "0110587880",
-  "011058793",
-  "01105880",
-  "0110588228",
-  "0110588332",
-  "01105895",
-  "01105917",
-  "01105933",
-  "01106000",
-  "01108000",
-  "01108410",
-  "01109000",
-  "01109060",
-  "01109070",
-  "01109380",
-  "01109403",
-  "01109730",
-  "01110000",
-  "01111200",
-  "01111212",
-  "01111300",
-  "01111500",
-  "01112500",
-  "01113895",
-  "01114000",
-  "01114500",
-  "01115098",
-  "01115110",
-  "01115114",
-  "01115170",
-  "01115183",
-  "011151843",
-  "01115185",
-  "01115187",
-  "01115190",
-  "01115265",
-  "01115276",
-  "01115278",
-  "01115280",
-  "01115500",
-  "01115630",
-  "01116000",
-  "01116500",
-  "01116905",
-  "01117000",
-  "01117350",
-  "01117370",
-  "01117420",
-  "01117430",
-  "01117468",
-  "01117500",
-  "01117800",
-  "01118000",
-  "01118300",
-  "01118500",
-  "01119001",
-  "01119382",
-  "01119500",
-  "01120790",
-  "01121000",
-  "01121330",
-  "01122000",
-  "01122500",
-  "01123000",
-  "011230695",
-  "01123360",
-  "01123600",
-  "01124000",
-  "01124151",
-  "01125100",
-  "01125490",
-  "01125500",
-  "01127000",
-  "01127500",
-  "0112779610",
-  "01162500",
-  "01163200",
-  "01165150",
-  "01166500",
-  "01168250",
-  "01168500",
-  "01169000",
-  "01169900",
-  "01170000",
-  "01170100",
-  "01170500",
-  "01171000",
-  "01171300",
-  "01171500",
-  "01172500",
-  "01173500",
-  "01174500",
-  "01174565",
-  "01175500",
-  "01175670",
-  "01176000",
-  "01177000",
-  "01178230",
-  "01179500",
-  "01180800",
-  "01181000",
-  "01184000",
-  "01184100",
-  "01184490",
-  "01186500",
-  "01187300",
-  "01187800",
-  "01188000",
-  "01188090",
-  "01189995",
-  "01190000",
-  "01191000",
-  "01192500",
-  "01192883",
-  "01193050",
-  "01193500",
-  "01194000",
-  "01194500",
-  "01195100",
-  "01195399",
-  "01195490",
-  "01196210",
-  "01196500",
-  "01196561",
-  "01196620",
-  "01197000",
-  "01197145",
-  "01197500",
-  "01198000",
-  "01198125",
-  "01199000",
-  "01199050",
-  "01200500",
-  "01200600",
-  "01201487",
-  "01202501",
-  "012035055",
-  "01203510",
-  "01203600",
-  "01203805",
-  "01204000",
-  "01205500",
-  "01206900",
-  "01208171",
-  "01208420",
-  "01208925",
-  "01208950",
-  "01208990",
-  "01209005",
-  "01209105",
-  "01209500",
-  "012095493",
-  "01209700",
-  "01209761",
-  "01209901",
-  "01212500",
-  "01331500",
-  "01332000",
-  "01332500",
-  "01333000",
-  "01359967",
-  "412238070403701",
-  "412321070401701",
-  "412630070400301"
-]
+{
+  "01094400": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01094500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01095220": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01095375": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01095434": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01095503": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "MULTIPLE_SERIES",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01096000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01096500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01097000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01097300": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01098500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01098530": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01099500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01100000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01100500": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01100561": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01100600": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01100627": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01101000": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01101500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01102000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01102345": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01102500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01103025": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01103050": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01103280": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01103455": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01103500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104200": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104370": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104410": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01104415": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104420": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01104430": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104455": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104460": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104475": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104480": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104501": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104683": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01104705": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01104715": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01105000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "011055525": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "NO_VALID_DATA",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01105554": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105583": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105584": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01105585": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105600": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105606": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105607": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01105608": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105638": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105730": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105870": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105876": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01105880": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "011058837": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01105917": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105933": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01108000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01108410": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01109000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01109060": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01109070": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01109403": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01109730": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01110000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01110500": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01111212": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01111300": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01111500": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01112500": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01113895": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01114000": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01114500": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115098": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115110": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115114": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115170": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115183": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115185": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115187": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115190": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115265": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115276": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115278": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115280": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115297": {
+    "state": "RI",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01115500": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01115630": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01116000": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01116500": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01116905": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01117000": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01117350": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01117370": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01117420": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01117430": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01117468": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01117500": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01117800": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01118000": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01118300": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01118500": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01119382": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01119500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01120790": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01121000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01121330": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01122000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01122500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01123000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "011230695": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01123360": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01123600": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01124000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01124151": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01125100": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01125490": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01125500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01127000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01127500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01161280": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01162000": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01162500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01163200": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01166500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01168250": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01168500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01169000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01169900": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01170000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01170100": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01170500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01171000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01171500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01172010": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01172500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01173000": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01173500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01174500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01174565": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01175500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01175670": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01176000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01177000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01179500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01181000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01183500": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01184000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01184100": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01184490": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01185500": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01186000": {
+    "state": "CT",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01186500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01187300": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01187800": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01188000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01188090": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01189995": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01190070": {
+    "state": "CT",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01191000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01192500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01192883": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01193050": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01193500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01194000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01194500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01195100": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01195399": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01195490": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01196210": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01196500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01196561": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01196620": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01197000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01197500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01198000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01198125": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01199000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01199050": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01200500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01201487": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01202501": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "012035055": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01203510": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01203600": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01203805": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01204000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01205500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01206900": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01208171": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01208500": {
+    "state": "CT",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01208873": {
+    "state": "CT",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01208950": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01208990": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01209005": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01209105": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01209500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "012095493": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01209700": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01209761": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01209901": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01212500": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01331500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01332500": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01333000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "0110588332": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01104405": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01208925": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01197145": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01200600": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "0112779610": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "011151843": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01125000": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "MULTIPLE_SERIES",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01165150": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01173180": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01171300": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01097480": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "0110588228": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01105895": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "412238070403701": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "412321070401701": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "412630070400301": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "0110587880": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "011058793": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01178230": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01119001": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01106000": {
+    "state": "RI",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01332000": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01180800": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01359967": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01198150": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "NO_VALID_DATA"
+  },
+  "01165000": {
+    "state": "MA",
+    "migration_candidate": false,
+    "prior_stage_status": "GAP_REVIEW",
+    "prior_flow_status": "GAP_REVIEW"
+  },
+  "01208420": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01111200": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01190000": {
+    "state": "CT",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "011020635": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  },
+  "01109380": {
+    "state": "MA",
+    "migration_candidate": true,
+    "prior_stage_status": "AVAILABLE",
+    "prior_flow_status": "AVAILABLE"
+  }
+}
