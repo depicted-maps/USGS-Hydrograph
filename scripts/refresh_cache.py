@@ -124,7 +124,9 @@ def main():
         nonlocal failures,stopped
         try: results=collect(client,group,window)
         except StopRun as e: print(str(e),flush=True); stopped=True; failures+=1; return
-        except Exception as e: print('GROUP FAILED',','.join(group),type(e).__name__,flush=True); failures+=1; return
+        except Exception as e:
+            detail = str(e).replace(client.key, '[REDACTED]') if client.key else str(e)
+            print('GROUP FAILED',','.join(group),window,type(e).__name__,detail,flush=True); failures+=1; return
         for s in group:
             d=cache[s]; success=True; had_data=False
             d['history_attempted_at' if history else 'poll_attempted_at']=stamp()
