@@ -53,31 +53,108 @@ class Client:
                 if attempt: raise ValueError('Network retrieval failed') from None
             time.sleep(2)
 
-def collect(client,stations,window):
-    # Official USGS CQL2 POST pattern; subsequent cursor links use GET.
-    body=json.dumps({'op':'and','args':[{'op':'in','args':[{'property':'monitoring_location_id'},['USGS-'+s for s in stations]]},{'op':'in','args':[{'property':'parameter_code'},list(UNITS)]}]}).encode()
-    url=BASE+'?'+urlencode({'f':'json','time':window,'limit':1000})
-    groups={s:{c:{} for c in UNITS} for s in stations}; invalid=set(); seen=set()
+def next_link(data):
+    links=[x.get('href') for x in data.get('links',[]) if x.get('rel')=='next']
+    if len(links)>1 or (links and not links[0]):
+        raise ValueError('Invalid pagination links')
+    return links[0] if links else None
+
+def scoped_page_url(url,filters):
+    # Follow the server-provided cursor/offset, never invent a next page.
+    # Keep the original scope explicit if a next link omits a query filter.
+    # Reject conflicting or duplicate scope values rather than widening the query.
+    p=urlsplit(safe_url(url))
+    pairs=parse_qsl(p.query,keep_blank_values=True)
+    for k,v in filters.items():
+        values=[value for key,value in pairs if key==k]
+        if values and values!=[v]:
+            raise ValueError(f'Conflicting pagination filter: {k}')
+        if not values:
+            pairs.append((k,v))
+    return urlunsplit((p.scheme,p.netloc,p.path,urlencode(pairs),''))
+
+def read_page(data,groups,invalid,stations,codes,page):
+    if not isinstance(data.get('features'),list):
+        raise ValueError('Invalid features response')
+    for f in data['features']:
+        p=f.get('properties') or {}
+        loc=p.get('monitoring_location_id','')
+        s=loc[5:] if isinstance(loc,str) and loc.startswith('USGS-') else ''
+        c=str(p.get('parameter_code'))
+        if s not in stations or c not in codes:
+            raise ValueError(f'Unexpected observation identity: page={page}; station={loc!r}; parameter={c!r}; expected_stations={stations!r}; expected_parameters={list(codes)!r}')
+        try:
+            t=dt.datetime.fromisoformat(p['time'].replace('Z','+00:00'))
+            v=float(p['value'])
+            sid=p['time_series_id']
+            if t.tzinfo is None or not math.isfinite(v) or v<=-999999:
+                continue
+            if not sid or p.get('unit_of_measure')!=UNITS[c]:
+                invalid.add((s,c))
+                continue
+            g=groups[s][c].setdefault(sid,{})
+            k=ms(t)
+            if k in g and g[k]!=v:
+                invalid.add((s,c))
+            g[k]=v
+        except (KeyError,ValueError,TypeError,AttributeError):
+            continue
+
+def collect_single(client,station,code,window,interval,groups,invalid):
+    # Simple GET query. The station and parameter are URL query arguments,
+    # not a POST body that can disappear on the next page.
+    filters={'monitoring_location_id':'USGS-'+station,
+             'parameter_code':code,'datetime':interval}
+    url=BASE+'?'+urlencode({'f':'json','limit':1000,**filters})
+    seen=set()
+    count=0
     while url:
-        url=safe_url(url)
-        if url in seen or len(seen)>=60: raise ValueError('Incomplete pagination')
-        seen.add(url); data=client.get(url,body); body=None
-        if not isinstance(data.get('features'),list): raise ValueError('Invalid features response')
-        for f in data['features']:
-            p=f.get('properties') or {}; loc=p.get('monitoring_location_id',''); s=loc[5:] if loc.startswith('USGS-') else ''; c=str(p.get('parameter_code'))
-            if s not in groups or c not in UNITS:
-                raise ValueError(f'Unexpected observation identity: page={len(seen)}; station={loc!r}; parameter={c!r}; expected_stations={stations!r}; expected_parameters={list(UNITS)!r}')
-            try:
-                t=dt.datetime.fromisoformat(p['time'].replace('Z','+00:00')); v=float(p['value']); sid=p['time_series_id']
-                if t.tzinfo is None or not math.isfinite(v) or v<=-999999: continue
-                if not sid or p.get('unit_of_measure')!=UNITS[c]: invalid.add((s,c)); continue
-                g=groups[s][c].setdefault(sid,{}); k=ms(t)
-                if k in g and g[k]!=v: invalid.add((s,c))
-                g[k]=v
-            except (KeyError,ValueError,TypeError,AttributeError): continue
-        links=[x.get('href') for x in data.get('links',[]) if x.get('rel')=='next']
-        if len(links)>1 or (links and not links[0]): raise ValueError('Invalid pagination links')
-        url=urljoin(url,links[0]) if links else None
+        url=scoped_page_url(url,filters)
+        # Canonical ordering also catches a repeated cursor with reordered fields.
+        p=urlsplit(url)
+        identity=urlunsplit((p.scheme,p.netloc,p.path,
+                             urlencode(sorted(parse_qsl(p.query,keep_blank_values=True))),''))
+        if identity in seen or len(seen)>=60:
+            raise ValueError(f'Incomplete pagination: station={station}; parameter={code}; page={len(seen)+1}')
+        seen.add(identity)
+        data=client.get(url)
+        read_page(data,groups,invalid,[station],[code],len(seen))
+        count+=len(data['features'])
+        nxt=next_link(data)
+        if nxt and not data['features']:
+            raise ValueError(f'Empty page with continuation: station={station}; parameter={code}; page={len(seen)}')
+        url=urljoin(url,nxt) if nxt else None
+    print(station,code,'PAGINATION',window,'pages',len(seen),'observations',count,flush=True)
+
+def collect(client,stations,window):
+    groups={s:{c:{} for c in UNITS} for s in stations}
+    invalid=set()
+    # The short poll normally fits on a single page; retain its efficient POST.
+    # Never follow a POST next link as an unfiltered GET. If a recent poll
+    # requires more pages, restart it using explicit single-series GET queries.
+    if window=='PT2H':
+        body=json.dumps({'op':'and','args':[{'op':'in','args':[{'property':'monitoring_location_id'},['USGS-'+s for s in stations]]},{'op':'in','args':[{'property':'parameter_code'},list(UNITS)]}]}).encode()
+        url=BASE+'?'+urlencode({'f':'json','time':window,'limit':1000})
+        data=client.get(safe_url(url),body)
+        read_page(data,groups,invalid,stations,UNITS,1)
+        if not next_link(data):
+            return format_collection(groups,invalid)
+        print('RECENT POLL PAGINATION: restarting with scoped GET queries',flush=True)
+        groups={s:{c:{} for c in UNITS} for s in stations}
+        invalid=set()
+    elif window!='P14D':
+        raise ValueError(f'Unsupported collection window: {window}')
+    # Freeze the interval once for the entire group so page boundaries do
+    # not shift while the collector follows pagination links.
+    end=now().replace(microsecond=0)
+    start=end-(dt.timedelta(hours=2) if window=='PT2H' else dt.timedelta(days=14))
+    interval=start.isoformat().replace('+00:00','Z')+'/'+end.isoformat().replace('+00:00','Z')
+    for station in stations:
+        for code in UNITS:
+            collect_single(client,station,code,window,interval,groups,invalid)
+    return format_collection(groups,invalid)
+
+def format_collection(groups,invalid):
     return {s:{c:None if (s,c) in invalid else [{'id':sid,'unit':UNITS[c],'points':sorted(g.items())} for sid,g in sorted(series.items())] for c,series in codes.items()} for s,codes in groups.items()}
 
 def merge(prior,incoming,at):
@@ -115,6 +192,7 @@ def batches(seq,n):
 
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--mode',choices=['pilot','production'],default='pilot'); args=parser.parse_args()
+    print('Collector revision: scoped GET pagination v1.0',flush=True)
     inv=load_inventory(); key=os.environ.get('USGS_API_KEY','').strip()
     if not key: raise SystemExit('Missing USGS_API_KEY secret')
     (ROOT/'cache').mkdir(exist_ok=True); client=Client(key); at=now()
