@@ -65,7 +65,8 @@ def collect(client,stations,window):
         if not isinstance(data.get('features'),list): raise ValueError('Invalid features response')
         for f in data['features']:
             p=f.get('properties') or {}; loc=p.get('monitoring_location_id',''); s=loc[5:] if loc.startswith('USGS-') else ''; c=str(p.get('parameter_code'))
-            if s not in groups or c not in UNITS: raise ValueError('Unexpected observation identity')
+            if s not in groups or c not in UNITS:
+                raise ValueError(f'Unexpected observation identity: page={len(seen)}; station={loc!r}; parameter={c!r}; expected_stations={stations!r}; expected_parameters={list(UNITS)!r}')
             try:
                 t=dt.datetime.fromisoformat(p['time'].replace('Z','+00:00')); v=float(p['value']); sid=p['time_series_id']
                 if t.tzinfo is None or not math.isfinite(v) or v<=-999999: continue
