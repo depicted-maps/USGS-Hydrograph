@@ -10,9 +10,9 @@
 html.embedded body{height:100dvh;display:flex;flex-direction:column;padding:7px 12px}html.embedded body>*{flex-shrink:0}html.embedded #chart{flex:1 1 0;min-height:180px;height:auto}html.embedded .tools{margin:4px 0}html.embedded .legend{margin:6px 0}html.embedded p{margin:3px 0}
 #expand{display:none}#periods,#measurements,#exports{display:flex;align-items:center;gap:6px;flex-wrap:wrap}#exports,#advanced{margin-left:auto}#advanced{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 @media(max-width:400px){body{padding:7px}.legend{gap:8px}.tools{gap:4px}button,.button{padding:3px 5px}}
-/* v0.11: compact toolbar and single-line observation footer. */
+/* v0.12: compact toolbar and single-line observation footer. */
 html.compact body{min-height:100dvh;height:100dvh;display:flex;flex-direction:column;padding:5px 7px;gap:2px;--axis-label-left:0px}
-html.compact body>*{flex-shrink:0}html.compact h1{font-size:15px;margin:0 0 2px;overflow-wrap:anywhere}
+html.compact body>*{flex-shrink:0}html.compact h1{font-size:12.75px;margin:0 0 2px;overflow-wrap:anywhere}
 html.compact #chart{flex:1 1 0;height:auto;min-height:120px}
 html.compact .legend,html.compact #subtitle,html.compact #exports,html.compact #zoom,html.compact #status,html.compact #threshold,html.compact .foot{display:none!important}
 html.compact #toolbar{margin:1px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 8px;padding-inline-start:var(--axis-label-left);padding-inline-end:12px}
@@ -37,7 +37,7 @@ if(params.get('compact')==='1'||(params.get('embed')==='1'&&params.get('compact'
 <div id="navbox" class="navbox hidden"><div id="nav"></div><div class="ranges"><label>From <input id="from" type="range" min="0" max="1000" value="0"></label><label>To <input id="to" type="range" min="0" max="1000" value="1000"></label></div></div>
 <div class="tools" id="zoom"><span id="zoom-label">Zoom</span><div id="periods" role="group" aria-label="Hydrograph time range"><button data-days="1" aria-pressed="false">1d</button><button data-days="2" aria-pressed="false">2d</button><button data-days="7" aria-pressed="true">7d</button><button data-days="14" aria-pressed="false">14d</button><button data-days="all" aria-pressed="false">All</button><a id="expand" class="button" target="_blank" rel="noopener" title="Open full hydrograph in a new tab" aria-label="Expand full hydrograph in a new tab">Expand</a></div><div id="advanced"><label><input id="scaleFlood" type="checkbox" disabled> Scale to Flood Categories</label><label><input id="showFlood" type="checkbox" checked disabled> Show flood categories</label><label><input id="auto" type="checkbox" checked> Check cache (5 min)</label></div></div>
 <p id="summary" class="muted" aria-live="polite"></p><p id="threshold">Flood categories: no verified station-specific thresholds configured.</p>
-<p class="foot">Independent demonstration · USGS observations may be provisional · Not a flood forecast or sole basis for emergency decisions. <span class="full-only"><a id="official" target="_blank" rel="noopener">Official USGS station</a> · <a href="https://water.noaa.gov/" target="_blank" rel="noopener">Official NOAA conditions</a> · v0.11</span></p>
+<p class="foot">Independent demonstration · USGS observations may be provisional · Not a flood forecast or sole basis for emergency decisions. <span class="full-only"><a id="official" target="_blank" rel="noopener">Official USGS station</a> · <a href="https://water.noaa.gov/" target="_blank" rel="noopener">Official NOAA conditions</a> · v0.12</span></p>
 <script>if(document.documentElement.classList.contains('compact'))document.getElementById('toolbar').append(document.getElementById('periods'));</script>
-<script type="module" src="app.js?v=0.11"></script>
+<script type="module" src="app.js?v=0.12"></script>
 </body></html>
