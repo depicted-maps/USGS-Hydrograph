@@ -1,81 +1,52 @@
-# USGS Hydrograph regional PREVIEW v0.13 — scheduled five-station pilot unchanged.
-name: USGS pilot observation cache
+name: USGS production observation cache
 on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "pilot publishes five caches; regional-preview collects only in the runner"
+        description: Collection scope
         type: choice
-        options: [pilot, regional-preview]
-        default: pilot
+        options: [production]
+        default: production
   schedule:
     - cron: '7,17,27,37,47,57 * * * *'
-
 permissions:
-  contents: read
-
+  contents: write
 concurrency:
   group: usgs-pilot-cache
   cancel-in-progress: false
-
 jobs:
-  pilot:
-    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.mode == 'pilot')
-    permissions:
-      contents: write
+  refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - name: Retrieve five pilot stations
+        with:
+          fetch-depth: 0
+      - name: Retrieve observations
         id: retrieve
         continue-on-error: true
         env:
           USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
-        run: python3 scripts/refresh_cache.py --mode pilot
-      - name: Publish five pilot caches only
+          COLLECTION_MODE: production
+        run: python3 scripts/refresh_cache.py --mode "$COLLECTION_MODE"
+      - name: Publish cache only
+        if: steps.retrieve.outcome == 'success'
         run: |
-          for station in 01117430 01117500 01117800 01118000 01118500; do
-            path="cache/$station.json"
-            if [ -f "$path" ]; then git add -- "$path"; fi
-          done
-          if ! git diff --cached --quiet; then
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Refresh USGS pilot observation cache'
-            git push origin HEAD:main
+          if [ -d cache ]; then
+            git add -- cache/*.json
+            if ! git diff --cached --quiet; then
+              git config user.name 'github-actions[bot]'
+              git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+              git commit -m 'Refresh USGS observation cache'
+              for attempt in 1 2 3; do
+                git fetch origin main
+                git rebase origin/main || { git rebase --abort; exit 1; }
+                if git push origin HEAD:main; then exit 0; fi
+                sleep 5
+              done
+              exit 1
+            fi
           fi
       - name: Flag incomplete collection
-        if: steps.retrieve.outcome == 'failure'
-        run: exit 1
-
-  regional_preview:
-    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'regional-preview'
-    permissions:
-      contents: read
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Collect regional observations into runner-local cache
-        id: retrieve
-        continue-on-error: true
-        env:
-          USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
-        # The existing collector accepts 'production', NOT 'regional'.
-        # Here its output never leaves the runner as a Git commit.
-        run: python3 scripts/refresh_cache.py --mode production
-      - name: Review all 243 station identities and cache coverage
-        run: python3 scripts/preview_cache.py --output regional_preview
-      - name: Upload review only (no Git commit or Pages deployment)
-        uses: actions/upload-artifact@v4
-        with:
-          name: USGS_243_REGIONAL_PREVIEW
-          path: regional_preview/
-          if-no-files-found: error
-          retention-days: 7
-      - name: Flag incomplete collection after preserving review
         if: steps.retrieve.outcome == 'failure'
         run: exit 1
