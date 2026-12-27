@@ -1,12 +1,12 @@
-name: USGS pilot observation cache
+name: USGS production observation cache
 on:
   workflow_dispatch:
     inputs:
       mode:
         description: Collection scope
         type: choice
-        options: [pilot, regional]
-        default: pilot
+        options: [production]
+        default: production
   schedule:
     - cron: '7,17,27,37,47,57 * * * *'
 permissions:
@@ -20,14 +20,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Retrieve observations
         id: retrieve
         continue-on-error: true
         env:
           USGS_API_KEY: ${{ secrets.USGS_API_KEY }}
-          COLLECTION_MODE: ${{ inputs.mode || vars.USGS_CACHE_MODE || 'pilot' }}
+          COLLECTION_MODE: production
         run: python3 scripts/refresh_cache.py --mode "$COLLECTION_MODE"
       - name: Publish cache only
+        if: steps.retrieve.outcome == 'success'
         run: |
           if [ -d cache ]; then
             git add -- cache/*.json
@@ -35,7 +38,13 @@ jobs:
               git config user.name 'github-actions[bot]'
               git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
               git commit -m 'Refresh USGS observation cache'
-              git push origin HEAD:main
+              for attempt in 1 2 3; do
+                git fetch origin main
+                git rebase origin/main || { git rebase --abort; exit 1; }
+                if git push origin HEAD:main; then exit 0; fi
+                sleep 5
+              done
+              exit 1
             fi
           fi
       - name: Flag incomplete collection
