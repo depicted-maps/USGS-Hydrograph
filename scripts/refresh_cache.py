@@ -192,15 +192,15 @@ def batches(seq,n):
 
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--mode',choices=['pilot','production'],default='pilot'); args=parser.parse_args()
-    print('Collector revision: scoped GET pagination v1.0',flush=True)
+    print('Collector revision: scoped GET pagination v1.1',flush=True)
     inv=load_inventory(); key=os.environ.get('USGS_API_KEY','').strip()
     if not key: raise SystemExit('Missing USGS_API_KEY secret')
     (ROOT/'cache').mkdir(exist_ok=True); client=Client(key); at=now()
     ids=list(PILOT) if args.mode=='pilot' else sorted(inv,key=lambda s:(inv[s]['state']!='RI',s))
     cache={s:load(s) for s in ids}; selected=[s for s in ids if args.mode=='pilot' or due(s,cache[s],inv,at)]
-    failures=0; stopped=False
+    failures=0; unavailable=0; stopped=False
     def run_group(group,window,history=False):
-        nonlocal failures,stopped
+        nonlocal failures,unavailable,stopped
         try: results=collect(client,group,window)
         except StopRun as e: print(str(e),flush=True); stopped=True; failures+=1; return
         except Exception as e:
@@ -213,7 +213,11 @@ def main():
                 prior=d['parameters'].get(c,{}); expected=inv[s]['prior_stage_status' if c=='00065' else 'prior_flow_status']
                 if not incoming:
                     d['parameters'][c]={**prior,'error':'Invalid series or unit' if incoming is None else 'No observations in requested window; prior data retained','attempted_at':stamp()}
-                    if incoming is None or expected=='AVAILABLE': failures+=1; success=False
+                    if incoming is None:
+                        failures+=1; success=False
+                    else:
+                        unavailable+=1
+                        if expected=='AVAILABLE': success=False
                     print(s,c,'INVALID' if incoming is None else 'NO_DATA',flush=True); continue
                 merged=merge(prior.get('series',[]),incoming,now())
                 if not merged:
@@ -233,7 +237,7 @@ def main():
         for group in batches(history[:(5 if args.mode=='pilot' else 8)],2):
             run_group(group,'P14D',True)
             if stopped: break
-    print(f'Mode: {args.mode}; selected: {len(selected)}; requests: {client.count}; failures: {failures}',flush=True)
+    print(f'Mode: {args.mode}; selected: {len(selected)}; requests: {client.count}; failures: {failures}; unavailable series: {unavailable}',flush=True)
     return int(bool(failures))
 
 if __name__=='__main__': raise SystemExit(main())
